@@ -42,6 +42,7 @@ import com.ichi2.anki.observability.undoableOp
 import com.ichi2.anki.preferences.PreferenceTestUtils
 import com.ichi2.anki.reviewer.ActionButtonStatus
 import com.ichi2.anki.snackbar.showSnackbar
+import com.ichi2.anki.studybouts.StudyBouts
 import com.ichi2.testutils.common.Flaky
 import com.ichi2.testutils.common.OS
 import junit.framework.TestCase.assertEquals
@@ -250,6 +251,61 @@ class ReviewerTest : RobolectricTest() {
             answerCardOrdinalAsGood(reviewer, 3) // card 3 is shown
 
             assertCurrentOrdIsNot(reviewer, 3) // Anki Desktop shows "1"
+        }
+
+    @Test
+    fun `the reviewer closes once a study bout is complete`() =
+        runTest {
+            StudyBouts.state.apply {
+                isEnabled = true
+                size = 2
+                notificationsEnabled = false
+                // The counter is a global that persists within a day; clear leakage from prior tests.
+                resetBout(col.sched.dayCutoff)
+            }
+            val reviewer = startReviewer(withCards = 5)
+            advanceRobolectricLooper()
+            assertNotNull("reviewer started with a card", reviewer.currentCard)
+
+            reviewer.answerCard(Rating.GOOD)
+            advanceRobolectricLooper()
+            assertThat("bout counter advanced", StudyBouts.progress().first, equalTo(1))
+            assertNotNull("cards remain after the 1st answer", reviewer.currentCard)
+            assertFalse("still mid-bout after 1 of 2 answers", reviewer.isFinishing)
+
+            reviewer.answerCard(Rating.GOOD)
+            advanceRobolectricLooper()
+
+            assertTrue("the reviewer closed", reviewer.isFinishing)
+            assertThat(
+                "closed because the bout finished, not because cards ran out",
+                Shadows.shadowOf(reviewer).resultCode,
+                equalTo(AbstractFlashcardViewer.RESULT_BOUT_FINISHED),
+            )
+            StudyBouts.state.isEnabled = false // don't leak into other tests in this class
+        }
+
+    @Test
+    fun `running out of cards mid-bout reports no more cards`() =
+        runTest {
+            StudyBouts.state.apply {
+                isEnabled = true
+                size = 10 // deliberately larger than the number of cards available
+                notificationsEnabled = false
+                resetBout(col.sched.dayCutoff)
+            }
+            val reviewer = startReviewer(withCards = 1)
+            advanceRobolectricLooper()
+
+            reviewer.answerCard(Rating.EASY)
+            advanceRobolectricLooper()
+
+            assertThat(
+                "the day is over, so no bout reminder should be armed",
+                Shadows.shadowOf(reviewer).resultCode,
+                equalTo(AbstractFlashcardViewer.RESULT_NO_MORE_CARDS),
+            )
+            StudyBouts.state.isEnabled = false // don't leak into other tests in this class
         }
 
     @Test

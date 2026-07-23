@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.preference.PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:key="@string/pref_study_bouts_screen_key"
+    android:title="@string/study_bouts">
+
+    <SwitchPreferenceCompat
+        android:defaultValue="false"
+        android:key="@string/study_bouts_enabled_key"
+        android:title="@string/study_bouts_enabled"
+        android:summary="@string/study_bouts_enabled_summ"/>
+
+    <com.ichi2.preferences.IncrementerNumberRangePreferenceCompat
+        android:defaultValue="20"
+        android:dependency="@string/study_bouts_enabled_key"
+        android:key="@string/study_bouts_size_key"
+        android:title="@string/study_bouts_size"
+        app:max="999"
+        app:min="1"
+        app:summaryFormat="@plurals/study_bouts_size_summ"/>
+
+    <com.ichi2.preferences.IncrementerNumberRangePreferenceCompat
+        android:defaultValue="240"
+        android:dependency="@string/study_bouts_enabled_key"
+        android:key="@string/study_bouts_break_minutes_key"
+        android:title="@string/study_bouts_break"
+        app:max="1440"
+        app:min="1"
+        app:summaryFormat="@plurals/pref_summ_minutes"/>
+
+    <SwitchPreferenceCompat
+        android:defaultValue="true"
+        android:dependency="@string/study_bouts_enabled_key"
+        android:key="@string/study_bouts_notifications_key"
+        android:title="@string/study_bouts_notifications"/>
+
+    <PreferenceCategory android:title="@string/study_bouts_quiet_hours">
+
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:dependency="@string/study_bouts_enabled_key"
+            android:key="@string/study_bouts_quiet_hours_enabled_key"
+            android:title="@string/study_bouts_quiet_hours"
+            android:summary="@string/study_bouts_quiet_hours_summ"/>
+
+        <com.ichi2.preferences.IncrementerNumberRangePreferenceCompat
+            android:defaultValue="22"
+            android:dependency="@string/study_bouts_quiet_hours_enabled_key"
+            android:key="@string/study_bouts_quiet_hours_start_key"
+            android:title="@string/study_bouts_quiet_hours_start"
+            app:max="23"
+            app:min="0"
+            app:summaryFormat="@string/study_bouts_hour_summ"/>
+
+        <com.ichi2.preferences.IncrementerNumberRangePreferenceCompat
+            android:defaultValue="8"
+            android:dependency="@string/study_bouts_quiet_hours_enabled_key"
+            android:key="@string/study_bouts_quiet_hours_end_key"
+            android:title="@string/study_bouts_quiet_hours_end"
+            app:max="23"
+            app:min="0"
+            app:summaryFormat="@string/study_bouts_hour_summ"/>
+
+    </PreferenceCategory>
+
+</androidx.preference.PreferenceScreen>

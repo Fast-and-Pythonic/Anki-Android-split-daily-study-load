@@ -97,6 +97,7 @@ class HeaderFragment : SettingsFragment() {
 
                 index(R.xml.preferences_general)
                 index(R.xml.preferences_reviewing)
+                index(R.xml.preferences_study_bouts)
                 index(R.xml.preferences_sync)
                 index(R.xml.preferences_custom_sync_server)
                     .addBreadcrumb(R.string.pref_cat_sync)
@@ -238,6 +239,7 @@ class HeaderFragment : SettingsFragment() {
             when (fragment) {
                 is GeneralSettingsFragment -> R.string.pref_general_screen_key
                 is ReviewingSettingsFragment -> R.string.pref_reviewing_screen_key
+                is StudyBoutsSettingsFragment -> R.string.pref_study_bouts_screen_key
                 is SyncSettingsFragment, is CustomSyncServerSettingsFragment -> R.string.pref_sync_screen_key
                 is NotificationsSettingsFragment -> R.string.pref_notifications_screen_key
                 is ScheduleRemindersFragment -> R.string.pref_review_reminders_screen_key

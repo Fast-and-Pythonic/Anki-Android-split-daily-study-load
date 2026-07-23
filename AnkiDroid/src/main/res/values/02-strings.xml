@@ -451,5 +451,30 @@ opening the system text to speech settings fails">Failed to open text to speech 
     <string name="set_due_date_date_range">Date range</string>
 
     <string comment="Shown when retrying a running action" name="already_in_progress">Already in progress</string>
+
+    <!-- Study bouts: the daily load split into several short bouts within one day -->
+    <string name="study_bouts_notification_title" comment="Notification shown when the next study bout is due">Time for the next bout</string>
+    <plurals name="study_bouts_notification_text" comment="%1$d is a number of cards, %2$d a number of bouts">
+        <item quantity="one">%1$d card left, about %2$d bout</item>
+        <item quantity="other">%1$d cards left, about %2$d bouts</item>
+    </plurals>
+    <string name="study_bouts_snooze_action" comment="Notification button. %d is a number of minutes">Snooze %dm</string>
+    <string name="study_bouts_finished_title" comment="Shown after the user has answered enough cards to complete a bout">Bout finished</string>
+    <plurals name="study_bouts_finished_answers" comment="%d is the number of answers given in the bout that just ended">
+        <item quantity="one">%d answer</item>
+        <item quantity="other">%d answers</item>
+    </plurals>
+    <plurals name="study_bouts_finished_remaining" comment="%1$d is a number of cards, %2$d a number of bouts">
+        <item quantity="one">%1$d card left today, about %2$d bout</item>
+        <item quantity="other">%1$d cards left today, about %2$d bouts</item>
+    </plurals>
+    <string name="study_bouts_finished_nothing_left">Nothing left to study today</string>
+    <string name="study_bouts_finished_next_at" comment="%s is a time of day, e.g. 16:00">Next bout at %s</string>
+    <string name="study_bouts_continue_now" comment="Button. Starts the next bout immediately instead of waiting">Continue now</string>
+    <string name="study_bouts_progress" comment="Reviewer indicator. %1$d answers given so far, %2$d answers in a bout">%1$d/%2$d</string>
+    <plurals name="study_bouts_due_summary" comment="Shown on the study screen. %1$d cards due, %2$d bouts they split into">
+        <item quantity="one">%1$d due · about %2$d bout</item>
+        <item quantity="other">%1$d due · about %2$d bouts</item>
+    </plurals>
 </resources>
 

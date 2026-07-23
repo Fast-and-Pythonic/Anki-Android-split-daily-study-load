@@ -39,6 +39,7 @@ import com.ichi2.anki.libanki.DeckId
 import com.ichi2.anki.libanki.Decks
 import com.ichi2.anki.observability.ChangeManager
 import com.ichi2.anki.settings.Prefs
+import com.ichi2.anki.studybouts.StudyBouts
 import com.ichi2.anki.ui.internationalization.sentenceCase
 import com.ichi2.anki.utils.ext.launchCollectionInLifecycleScope
 import com.ichi2.anki.utils.ext.setFragmentResultListener
@@ -68,6 +69,7 @@ class StudyOptionsFragment :
     private lateinit var textDeckName: TextView
     private lateinit var textDeckDescription: TextView
     private lateinit var buryInfoLabel: TextView
+    private lateinit var boutsLabel: TextView
     private lateinit var newCountText: TextView
     private lateinit var newBuryText: TextView
     private lateinit var learningCountText: TextView
@@ -158,6 +160,7 @@ class StudyOptionsFragment :
                 // TODO see if we could further improve the display and discoverability of buried cards here
                 text = TR.studyingCountsDiffer()
             }
+        boutsLabel = studyOptionsView.findViewById(R.id.studyoptions_bouts_label)
         // Code common to both fragmented and non-fragmented view
         newCountText = studyOptionsView.findViewById(R.id.studyoptions_new_count)
         studyOptionsView.findViewById<TextView>(R.id.studyoptions_new_count_label).text = TR.actionsNew()
@@ -368,6 +371,22 @@ class StudyOptionsFragment :
 
         // set bury numbers
         buryInfoLabel.isVisible = data.hasBuriedCards
+
+        // How many study bouts today's due cards work out to. Only shown when the feature is on.
+        val boutState = StudyBouts.state
+        val cardsDue = data.newCardsToday + data.lrnCardsToday + data.revCardsToday
+        if (StudyBouts.isEnabled && cardsDue > 0) {
+            boutsLabel.isVisible = true
+            boutsLabel.text =
+                resources.getQuantityString(
+                    R.plurals.study_bouts_due_summary,
+                    cardsDue,
+                    cardsDue,
+                    boutState.boutsFor(cardsDue),
+                )
+        } else {
+            boutsLabel.isVisible = false
+        }
 
         fun TextView.updateBuryText(count: Int) {
             this.isVisible = count > 0

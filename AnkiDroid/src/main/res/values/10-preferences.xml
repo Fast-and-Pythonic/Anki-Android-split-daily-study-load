@@ -108,6 +108,23 @@
     <string name="metered_sync_summary">If disabled, you will be warned if you try to sync on a metered connection</string>
     <string name="backup_limits_frequency">Frequency</string>
     <string name="backup_limits_lifetime">Lifetime</string>
+    <!-- Study bouts: splitting the daily study load into several short bouts within a day -->
+    <string name="study_bouts" comment="a bout is a short chunk of study within a day, as opposed to the daily load" maxLength="41">Study bouts</string>
+    <string name="study_bouts_summ">Split the daily load into several short bouts instead of one long session</string>
+    <string name="study_bouts_enabled" maxLength="41">Split the day into bouts</string>
+    <string name="study_bouts_enabled_summ">Close the reviewer once a bout is done, and remind you when the next one is due. Day-level scheduling is unchanged.</string>
+    <string name="study_bouts_size" maxLength="41">Bout size</string>
+    <plurals name="study_bouts_size_summ">
+        <item quantity="one">%d answer</item>
+        <item quantity="other">%d answers</item>
+    </plurals>
+    <string name="study_bouts_break" maxLength="41">Break between bouts</string>
+    <string name="study_bouts_notifications" maxLength="41">Notify me about the next bout</string>
+    <string name="study_bouts_quiet_hours" maxLength="41">Quiet hours</string>
+    <string name="study_bouts_quiet_hours_summ">Do not notify during the night. A bout due then is deferred to the morning.</string>
+    <string name="study_bouts_quiet_hours_start" maxLength="41">Quiet from (hour)</string>
+    <string name="study_bouts_quiet_hours_end" maxLength="41">Quiet until (hour)</string>
+    <string name="study_bouts_hour_summ">%d:00</string>
     <string name="app_theme" maxLength="41">Theme</string>
     <string name="day_theme" maxLength="41">Day theme</string>
     <string name="night_theme" maxLength="41">Night theme</string>

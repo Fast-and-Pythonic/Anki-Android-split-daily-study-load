@@ -616,6 +616,15 @@
             </intent-filter>
         </receiver>
 
+        <!-- Reminds the user that the next study bout is due. -->
+        <receiver android:name="com.ichi2.anki.studybouts.BoutAlarm"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.ichi2.anki.studybouts.ACTION_BOUT_DUE" />
+                <action android:name="com.ichi2.anki.studybouts.ACTION_SNOOZE_BOUT" />
+            </intent-filter>
+        </receiver>
+
         <receiver
             android:name="com.ichi2.anki.receiver.SdCardReceiver"
             android:enabled="true"

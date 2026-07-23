@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ SPDX-License-Identifier: GPL-3.0-or-later
+  ~
+  ~ Russian translation for the fork-only "study bouts" feature.
+  ~ This file is maintained by hand and is intentionally NOT one of the Crowdin-generated
+  ~ values-ru/*.xml files. If this feature is ever upstreamed, delete this file and let Crowdin
+  ~ produce the translation instead (keeping it would cause duplicate-resource build errors).
+  -->
+<resources>
+
+    <!-- Settings screen -->
+    <string name="study_bouts">Учебные подходы</string>
+    <string name="study_bouts_summ">Разделите дневную нагрузку на несколько коротких подходов вместо одной длинной сессии</string>
+    <string name="study_bouts_enabled">Делить день на подходы</string>
+    <string name="study_bouts_enabled_summ">Закрывать ревьюер по завершении подхода и напоминать о следующем. Планирование по дням не меняется.</string>
+    <string name="study_bouts_size">Размер подхода</string>
+    <plurals name="study_bouts_size_summ">
+        <item quantity="one">%d ответ</item>
+        <item quantity="few">%d ответа</item>
+        <item quantity="many">%d ответов</item>
+        <item quantity="other">%d ответов</item>
+    </plurals>
+    <string name="study_bouts_break">Перерыв между подходами</string>
+    <string name="study_bouts_notifications">Напоминать о следующем подходе</string>
+    <string name="study_bouts_quiet_hours">Тихие часы</string>
+    <string name="study_bouts_quiet_hours_summ">Не беспокоить ночью. Подход, выпавший на это время, переносится на утро.</string>
+    <string name="study_bouts_quiet_hours_start">Тихо с (час)</string>
+    <string name="study_bouts_quiet_hours_end">Тихо до (час)</string>
+
+    <!-- Notification -->
+    <string name="study_bouts_notification_title">Пора заниматься</string>
+    <plurals name="study_bouts_notification_text">
+        <item quantity="one">Осталась %1$d карточка · ≈%2$d подходов</item>
+        <item quantity="few">Осталось %1$d карточки · ≈%2$d подходов</item>
+        <item quantity="many">Осталось %1$d карточек · ≈%2$d подходов</item>
+        <item quantity="other">Осталось %1$d карточек · ≈%2$d подходов</item>
+    </plurals>
+    <string name="study_bouts_snooze_action">Отложить %d мин</string>
+
+    <!-- "Bout finished" screen -->
+    <string name="study_bouts_finished_title">Подход завершён</string>
+    <plurals name="study_bouts_finished_answers">
+        <item quantity="one">%d ответ</item>
+        <item quantity="few">%d ответа</item>
+        <item quantity="many">%d ответов</item>
+        <item quantity="other">%d ответов</item>
+    </plurals>
+    <plurals name="study_bouts_finished_remaining">
+        <item quantity="one">Осталась %1$d карточка на сегодня · ≈%2$d подходов</item>
+        <item quantity="few">Осталось %1$d карточки на сегодня · ≈%2$d подходов</item>
+        <item quantity="many">Осталось %1$d карточек на сегодня · ≈%2$d подходов</item>
+        <item quantity="other">Осталось %1$d карточек на сегодня · ≈%2$d подходов</item>
+    </plurals>
+    <string name="study_bouts_finished_nothing_left">На сегодня всё</string>
+    <string name="study_bouts_finished_next_at">Следующий подход в %s</string>
+    <string name="study_bouts_continue_now">Продолжить сейчас</string>
+
+    <!-- Deck / study screen subtitle. The word "карточка" is omitted, so all plural forms match. -->
+    <plurals name="study_bouts_due_summary">
+        <item quantity="one">%1$d на сегодня · ≈%2$d подходов</item>
+        <item quantity="few">%1$d на сегодня · ≈%2$d подходов</item>
+        <item quantity="many">%1$d на сегодня · ≈%2$d подходов</item>
+        <item quantity="other">%1$d на сегодня · ≈%2$d подходов</item>
+    </plurals>
+
+</resources>

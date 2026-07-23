@@ -218,6 +218,18 @@
     <string name="review_reminders_next_free_id">reviewRemindersNextFreeId</string>
     <string name="reminder_notifs_request_shown_key">reminderNotifsRequestShown</string>
     <string name="review_reminder_deserialization_errors_key">reviewReminderDeserializationErrors</string>
+    <!-- Study bouts -->
+    <string name="pref_study_bouts_screen_key">studyBoutsScreen</string>
+    <string name="study_bouts_enabled_key">studyBoutsEnabled</string>
+    <string name="study_bouts_size_key">studyBoutsSize</string>
+    <string name="study_bouts_break_minutes_key">studyBoutsBreakMinutes</string>
+    <string name="study_bouts_notifications_key">studyBoutsNotifications</string>
+    <string name="study_bouts_quiet_hours_enabled_key">studyBoutsQuietHoursEnabled</string>
+    <string name="study_bouts_quiet_hours_start_key">studyBoutsQuietHoursStart</string>
+    <string name="study_bouts_quiet_hours_end_key">studyBoutsQuietHoursEnd</string>
+    <string name="study_bouts_answer_count_key">studyBoutsAnswerCount</string>
+    <string name="study_bouts_day_cutoff_key">studyBoutsDayCutoff</string>
+    <string name="study_bouts_finished_at_key">studyBoutsFinishedAt</string>
     <!-- Notifications -->
     <string name="notifications_permission_requested_key">notificationsPermissionRequested</string>
     <string name="record_audio_permission_requested_key">recordAudioPermissionRequested</string>

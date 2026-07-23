@@ -48,6 +48,21 @@
                 app:layout_constraintBottom_toTopOf="@id/timer"
                 />
 
+            <!-- Progress within the current study bout, e.g. "7/20". Hidden unless the feature is on. -->
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/bout_progress"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:textSize="14sp"
+                android:visibility="gone"
+                app:layout_constraintBottom_toBottomOf="@id/study_counts"
+                app:layout_constraintStart_toEndOf="@id/study_counts"
+                app:layout_constraintTop_toTopOf="@id/study_counts"
+                tools:text="7/20"
+                tools:visibility="visible"
+                />
+
             <!-- Timer below counts means UI elements may jump if timer is selectively enabled.
               This was a considered decision vs other options. Current thinking is the selectively-
               enabled timer case will be very rare, so UI element motion should also be rare. -->
@@ -68,7 +83,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 app:barrierDirection="end"
-                app:constraint_referenced_ids="study_counts, timer"/>
+                app:constraint_referenced_ids="study_counts, timer, bout_progress"/>
 
             <com.ichi2.anki.preferences.reviewer.ReviewerMenuView
                 android:id="@+id/reviewer_menu_view"

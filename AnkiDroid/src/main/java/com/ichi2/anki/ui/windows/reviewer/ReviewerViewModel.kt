@@ -9,6 +9,7 @@ import anki.collection.OpChanges
 import anki.frontend.SetSchedulingStatesRequest
 import anki.scheduler.CardAnswer.Rating
 import com.ichi2.anki.AbstractFlashcardViewer
+import com.ichi2.anki.AbstractFlashcardViewer.Companion.RESULT_BOUT_FINISHED
 import com.ichi2.anki.AbstractFlashcardViewer.Companion.RESULT_NO_MORE_CARDS
 import com.ichi2.anki.CollectionManager.TR
 import com.ichi2.anki.CollectionManager.withCol
@@ -48,6 +49,7 @@ import com.ichi2.anki.servicelayer.MARKED_TAG
 import com.ichi2.anki.servicelayer.NoteService
 import com.ichi2.anki.servicelayer.isBuryNoteAvailable
 import com.ichi2.anki.servicelayer.isSuspendNoteAvailable
+import com.ichi2.anki.studybouts.StudyBouts
 import com.ichi2.anki.tryRedo
 import com.ichi2.anki.tryUndo
 import com.ichi2.anki.ui.windows.reviewer.autoadvance.AnswerAction
@@ -527,7 +529,13 @@ class ReviewerViewModel(
             val isSuspended = card.queue.code < 0
             onLeech(isSuspended)
         }
+        val boutFinished = StudyBouts.recordAnswer()
         updateCurrentCard()
+        // If the cards ran out, updateCurrentCard() has already emitted RESULT_NO_MORE_CARDS:
+        // the day is over, so there is no next bout to remind about.
+        if (boutFinished && queueState.await() != null) {
+            finishResultFlow.emit(RESULT_BOUT_FINISHED)
+        }
     }
 
     // https://github.com/ankitects/anki/blob/da907053460e2b78c31199f97bbea3cf3600f0c2/qt/aqt/reviewer.py#L954

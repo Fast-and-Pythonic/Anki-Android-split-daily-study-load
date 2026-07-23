@@ -146,6 +146,7 @@ import com.ichi2.anki.settings.Prefs
 import com.ichi2.anki.snackbar.BaseSnackbarBuilderProvider
 import com.ichi2.anki.snackbar.SnackbarBuilder
 import com.ichi2.anki.snackbar.showSnackbar
+import com.ichi2.anki.studybouts.StudyBouts
 import com.ichi2.anki.ui.windows.reviewer.StudyScreenRepository
 import com.ichi2.anki.utils.OnlyOnce.Method.ANSWER_CARD
 import com.ichi2.anki.utils.OnlyOnce.preventSimultaneousExecutions
@@ -853,7 +854,14 @@ abstract class AbstractFlashcardViewer :
                 currentEase = rating
 
                 answerCardInner(rating)
+                val boutFinished = StudyBouts.recordAnswer()
                 updateCardAndRedraw()
+                // If the cards ran out, updateCardAndRedraw() has already closed the reviewer with
+                // RESULT_NO_MORE_CARDS: the day is over, so there is no next bout to remind about.
+                if (boutFinished && currentCard != null) {
+                    StudyBouts.onBoutFinished(this@AbstractFlashcardViewer)
+                    closeReviewer(RESULT_BOUT_FINISHED)
+                }
             }
         }
 
@@ -2733,6 +2741,13 @@ abstract class AbstractFlashcardViewer :
          */
         const val RESULT_DEFAULT = 50
         const val RESULT_NO_MORE_CARDS = 52
+
+        /**
+         * A study bout finished: enough cards were answered for now, but more are due today.
+         *
+         * @see com.ichi2.anki.studybouts.StudyBouts
+         */
+        const val RESULT_BOUT_FINISHED = 53
 
         /**
          * Time to wait in milliseconds before resuming fullscreen mode

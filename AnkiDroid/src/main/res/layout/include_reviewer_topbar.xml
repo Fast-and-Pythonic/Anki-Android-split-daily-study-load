@@ -43,6 +43,20 @@
             tools:text="7"
             />
 
+        <!-- Progress within the current study bout, e.g. "7/20". Hidden unless the feature is on. -->
+        <com.ichi2.ui.FixedTextView
+            android:id="@+id/bout_progress"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_toEndOf="@+id/review_number"
+            android:paddingStart="16dp"
+            android:text=""
+            android:textSize="14sp"
+            android:visibility="gone"
+            tools:text="7/20"
+            tools:visibility="visible"
+            />
+
         <com.ichi2.ui.FixedTextView
             android:id="@+id/chosen_answer"
             android:layout_width="wrap_content"

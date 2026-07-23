@@ -108,6 +108,7 @@ import com.ichi2.anki.settings.Prefs
 import com.ichi2.anki.settings.enums.DayTheme
 import com.ichi2.anki.snackbar.showSnackbar
 import com.ichi2.anki.startup.ensureStorageIsReady
+import com.ichi2.anki.studybouts.StudyBouts
 import com.ichi2.anki.ui.internationalization.sentenceCase
 import com.ichi2.anki.ui.windows.reviewer.ReviewerFragment
 import com.ichi2.anki.utils.ext.cardStatsNoCardClean
@@ -173,6 +174,9 @@ open class Reviewer :
     private lateinit var textBarNew: TextView
     private lateinit var textBarLearn: TextView
     private lateinit var textBarReview: TextView
+
+    /** Progress within the current study bout, e.g. "7/20". Hidden unless study bouts are enabled. */
+    private lateinit var textBarBoutProgress: TextView
     private lateinit var answerTimer: AnswerTimer
     private var prefHideDueCount = false
 
@@ -231,6 +235,7 @@ open class Reviewer :
         textBarNew = findViewById(R.id.new_number)
         textBarLearn = findViewById(R.id.learn_number)
         textBarReview = findViewById(R.id.review_number)
+        textBarBoutProgress = findViewById(R.id.bout_progress)
         toolbar = findViewById(R.id.toolbar)
         micToolBarLayer = findViewById(R.id.mic_tool_bar_layer)
         processor = BindingMap(sharedPrefs(), ViewerCommand.entries, this)
@@ -1191,6 +1196,19 @@ open class Reviewer :
         textBarNew.text = newCount
         textBarLearn.text = lrnCount
         textBarReview.text = revCount
+        updateBoutProgress()
+    }
+
+    private fun updateBoutProgress() {
+        if (!StudyBouts.isEnabled) {
+            textBarBoutProgress.visibility = View.GONE
+            return
+        }
+        launchCatchingTask {
+            val (answers, size) = StudyBouts.progress()
+            textBarBoutProgress.text = getString(R.string.study_bouts_progress, answers, size)
+            textBarBoutProgress.visibility = View.VISIBLE
+        }
     }
 
     override fun fillFlashcard() {

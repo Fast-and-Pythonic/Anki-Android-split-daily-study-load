@@ -167,6 +167,7 @@ import com.ichi2.anki.settings.Prefs
 import com.ichi2.anki.snackbar.BaseSnackbarBuilderProvider
 import com.ichi2.anki.snackbar.SnackbarBuilder
 import com.ichi2.anki.snackbar.showSnackbar
+import com.ichi2.anki.studybouts.BoutFinishedFragment
 import com.ichi2.anki.sync.MeteredSyncPolicy
 import com.ichi2.anki.sync.launchCatchingRequiringOneWaySyncDiscardUndo
 import com.ichi2.anki.ui.BottomFadeFrameLayout
@@ -1418,6 +1419,9 @@ open class DeckPicker :
     private fun processReviewResults(resultCode: Int) {
         if (resultCode == AbstractFlashcardViewer.RESULT_NO_MORE_CARDS) {
             CongratsPage.onReviewsCompleted(this, getColUnsafe.sched.totalCount() == 0)
+            fragment?.refreshInterface()
+        } else if (resultCode == AbstractFlashcardViewer.RESULT_BOUT_FINISHED) {
+            startActivity(BoutFinishedFragment.getIntent(this))
             fragment?.refreshInterface()
         }
     }

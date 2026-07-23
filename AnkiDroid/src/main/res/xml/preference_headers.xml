@@ -54,6 +54,14 @@
         app:summaryEntries="@array/reviewing_summary_entries">
     </com.ichi2.preferences.HeaderPreference>
 
+    <!-- Study bouts -->
+    <com.ichi2.preferences.HeaderPreference
+        android:fragment="com.ichi2.anki.preferences.StudyBoutsSettingsFragment"
+        android:key="@string/pref_study_bouts_screen_key"
+        android:title="@string/study_bouts"
+        android:icon="@drawable/ic_running_clock"
+        android:summary="@string/study_bouts_summ"/>
+
     <!-- Sync Preferences -->
     <com.ichi2.preferences.HeaderPreference
         android:fragment="com.ichi2.anki.preferences.SyncSettingsFragment"

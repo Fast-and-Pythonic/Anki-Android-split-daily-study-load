@@ -305,6 +305,37 @@ open class PrefsRepository(
      */
     var reviewReminderDeserializationErrors by stringPref(R.string.review_reminder_deserialization_errors_key)
 
+    // **************************************** Study bouts ************************************* //
+    // Splits the daily study load into several short bouts within one day.
+    // @see com.ichi2.anki.studybouts.BoutState
+
+    var studyBoutsEnabled by booleanPref(R.string.study_bouts_enabled_key, defaultValue = false)
+
+    /** Number of answers that make up a single bout. */
+    var studyBoutSize by intPref(R.string.study_bouts_size_key, defaultValue = 20)
+
+    /** Minutes between the end of a bout and the reminder for the next one. */
+    var studyBoutBreakMinutes by intPref(R.string.study_bouts_break_minutes_key, defaultValue = 4 * 60)
+
+    var studyBoutNotificationsEnabled by booleanPref(R.string.study_bouts_notifications_key, defaultValue = true)
+
+    var studyBoutQuietHoursEnabled by booleanPref(R.string.study_bouts_quiet_hours_enabled_key, defaultValue = true)
+
+    /** Hour of day at which the quiet period starts. */
+    var studyBoutQuietHoursStart by intPref(R.string.study_bouts_quiet_hours_start_key, defaultValue = 22)
+
+    /** Hour of day at which the quiet period ends. */
+    var studyBoutQuietHoursEnd by intPref(R.string.study_bouts_quiet_hours_end_key, defaultValue = 8)
+
+    /** Answers given so far in the bout in progress. */
+    var studyBoutAnswerCount by intPref(R.string.study_bouts_answer_count_key, defaultValue = 0)
+
+    /** The collection `dayCutoff` that [studyBoutAnswerCount] was written against. */
+    var studyBoutDayCutoff by longPref(R.string.study_bouts_day_cutoff_key, defaultValue = 0L)
+
+    /** Epoch millis at which the last bout completed, or 0 if none completed today. */
+    var studyBoutFinishedAt by longPref(R.string.study_bouts_finished_at_key, defaultValue = 0L)
+
     // *************************************** Permissions ************************************** //
 
     // Flags for whether the system UI dialog for requesting certain permissions has been shown before.

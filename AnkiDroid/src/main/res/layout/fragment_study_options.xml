@@ -69,6 +69,18 @@
                     android:gravity="center"
                     tools:text="Counts differ"/>
 
+                <!-- How many study bouts today's due cards split into. Hidden unless the feature is on. -->
+                <com.ichi2.ui.FixedTextView
+                    android:id="@+id/studyoptions_bouts_label"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:ellipsize="end"
+                    android:gravity="center"
+                    android:visibility="gone"
+                    tools:text="45 due · about 3 bouts"
+                    tools:visibility="visible"/>
+
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="wrap_content"
                     android:layout_marginTop="16dp"

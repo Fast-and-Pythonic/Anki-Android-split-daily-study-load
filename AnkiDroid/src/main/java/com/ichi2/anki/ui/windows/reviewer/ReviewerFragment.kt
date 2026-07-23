@@ -36,6 +36,7 @@ import androidx.lifecycle.flowWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import anki.scheduler.CardAnswer.Rating
+import com.ichi2.anki.AbstractFlashcardViewer.Companion.RESULT_BOUT_FINISHED
 import com.ichi2.anki.CollectionManager
 import com.ichi2.anki.DispatchKeyEventListener
 import com.ichi2.anki.Flag
@@ -69,6 +70,7 @@ import com.ichi2.anki.settings.enums.ToolbarPosition
 import com.ichi2.anki.snackbar.BaseSnackbarBuilderProvider
 import com.ichi2.anki.snackbar.SnackbarBuilder
 import com.ichi2.anki.snackbar.showSnackbar
+import com.ichi2.anki.studybouts.StudyBouts
 import com.ichi2.anki.ui.windows.reviewer.audiorecord.CheckPronunciationFragment
 import com.ichi2.anki.ui.windows.reviewer.whiteboard.WhiteboardFragment
 import com.ichi2.anki.utils.CollectionPreferences
@@ -174,6 +176,9 @@ class ReviewerFragment :
         setupTimebox()
 
         viewModel.finishResultFlow.collectIn(lifecycleScope) { result ->
+            if (result == RESULT_BOUT_FINISHED) {
+                StudyBouts.onBoutFinished(requireContext())
+            }
             requireActivity().run {
                 setResult(result)
                 finish()
@@ -388,6 +393,8 @@ class ReviewerFragment :
             .flowWithLifecycle(lifecycle)
             .collectLatestIn(lifecycleScope) { counts ->
                 binding.studyCounts.updateCounts(counts)
+                // The bout counter changes on every answer, just like the queue counts do.
+                updateBoutProgress()
             }
 
         lifecycleScope.launch {
@@ -395,6 +402,16 @@ class ReviewerFragment :
                 binding.studyCounts.isVisible = false
             }
         }
+    }
+
+    private suspend fun updateBoutProgress() {
+        if (!StudyBouts.isEnabled) {
+            binding.boutProgress.isVisible = false
+            return
+        }
+        val (answers, size) = StudyBouts.progress()
+        binding.boutProgress.text = getString(R.string.study_bouts_progress, answers, size)
+        binding.boutProgress.isVisible = true
     }
 
     private fun setupMenu() {

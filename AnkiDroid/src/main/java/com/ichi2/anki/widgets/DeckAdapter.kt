@@ -31,6 +31,7 @@ import com.ichi2.anki.R
 import com.ichi2.anki.databinding.ItemDeckBinding
 import com.ichi2.anki.deckpicker.DisplayDeckNode
 import com.ichi2.anki.libanki.DeckId
+import com.ichi2.anki.studybouts.StudyBouts
 import kotlinx.coroutines.runBlocking
 import net.ankiweb.rsdroid.RustCleanup
 import com.ichi2.anki.common.android.R as CommonR
@@ -174,6 +175,21 @@ class DeckAdapter(
         binding.deckLearn.setTextColor(if (node.lrnCount == 0) zeroCountColor else learnCountColor)
         binding.deckReview.text = node.revCount.toString()
         binding.deckReview.setTextColor(if (node.revCount == 0) zeroCountColor else reviewCountColor)
+
+        // How many study bouts this deck's due cards split into. Only shown when the feature is on.
+        val cardsDue = node.newCount + node.lrnCount + node.revCount
+        if (StudyBouts.isEnabled && cardsDue > 0) {
+            binding.deckBoutsSubtitle.visibility = View.VISIBLE
+            binding.deckBoutsSubtitle.text =
+                binding.deckBoutsSubtitle.resources.getQuantityString(
+                    R.plurals.study_bouts_due_summary,
+                    cardsDue,
+                    cardsDue,
+                    StudyBouts.state.boutsFor(cardsDue),
+                )
+        } else {
+            binding.deckBoutsSubtitle.visibility = View.GONE
+        }
 
         holder.binding.deckLayout.setOnClickListener { onDeckSelected(node.did) }
         holder.binding.deckLayout.setOnLongClickListener {
